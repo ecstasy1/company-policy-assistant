@@ -1,4 +1,4 @@
-﻿# Company Policy Q&A Assistant
+# Company Policy Q&A Assistant
 
 A REST API that answers employee questions using the supplied Kestrel Nova Ltd company policy documents. Every supported answer includes citations identifying the source document and section. When the documents do not contain the requested information, the assistant refuses to guess.
 
