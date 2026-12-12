@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kestrel Nova Ltd Company Policy Assistant">
+    <title>Company Policy Assistant | Kestrel Nova Ltd</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6fa;
+            color: #263248;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 28px 20px;
+        }
+
+        .header-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #d5dfed;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .assistant-card {
+            background: white;
+            border: 1px solid #e1e6ef;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 4px 16px rgba(20, 43, 74, 0.05);
+        }
+
+        .intro {
+            margin-bottom: 24px;
+        }
+
+        .intro h2 {
+            font-size: 21px;
+            color: #142b4a;
+            margin-bottom: 7px;
+        }
+
+        .intro p {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #263248;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 125px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 15px;
+            color: #263248;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #2764a5;
+            box-shadow: 0 0 0 3px rgba(39, 100, 165, 0.12);
+        }
+
+        .character-count {
+            text-align: right;
+            color: #778399;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: #1c5b96;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 23px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #154777;
+        }
+
+        button:disabled {
+            background: #91a5bb;
+            cursor: not-allowed;
+        }
+
+        .status {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #edf7f0;
+            color: #247344;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.offline {
+            background: #fff1f0;
+            color: #b42318;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e9f0;
+        }
+
+        .result h3 {
+            color: #142b4a;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .answer-text {
+            background: #f7f9fc;
+            border-left: 4px solid #2764a5;
+            padding: 16px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .citations {
+            margin-top: 24px;
+        }
+
+        .citations h3 {
+            margin-bottom: 12px;
+        }
+
+        .citation-list {
+            padding-left: 20px;
+        }
+
+        .citation-list li {
+            margin-bottom: 14px;
+            color: #44536a;
+            font-size: 14px;
+        }
+
+        .citation-reference {
+            font-weight: 600;
+            color: #1c5b96;
+        }
+
+        .citation-quote {
+            display: block;
+            margin-top: 4px;
+            color: #667085;
+        }
+
+        .empty-citations {
+            color: #778399;
+            font-size: 14px;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 14px;
+            background: #fff1f0;
+            border: 1px solid #fecdca;
+            border-radius: 6px;
+            color: #b42318;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #778399;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 23px 18px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            main {
+                margin: 24px auto;
+                padding: 0 14px;
+            }
+
+            .assistant-card {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Company Policy Assistant</h1>
+            <p>Kestrel Nova Ltd | Internal Policy Support</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="assistant-card">
+
+            <div class="status" id="connectionStatus">
+                Checking assistant availability...
+            </div>
+
+            <div class="intro">
+                <h2>How can I help?</h2>
+                <p>
+                    Ask a question about company policies.
+                    Answers are based on the available policy documents
+                    and include supporting references.
+                </p>
+            </div>
+
+            <form id="questionForm">
+
+                <label for="question">
+                    Enter your policy question
+                </label>
+
+                <textarea
+                    id="question"
+                    name="question"
+                    placeholder="For example: How many annual leave days do full-time employees receive?"
+                    maxlength="1000"
+                    required
+                ></textarea>
+
+                <div class="character-count" id="characterCount">
+                    0 / 1000
+                </div>
+
+                <button type="submit" id="askButton">
+                    Ask Question
+                </button>
+
+            </form>
+
+            <div class="error-message" id="errorMessage" role="alert"></div>
+
+            <section class="result" id="resultSection" hidden>
+
+                <h3>Answer</h3>
+
+                <div class="answer-text" id="answerText"></div>
+
+                <div class="citations">
+                    <h3>Supporting documents</h3>
+                    <ul class="citation-list" id="citationList"></ul>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+
+    <footer>
+        Company Policy Q&A Assistant | Kestrel Nova Ltd
+    </footer>
+
+    <script>
+        const API_BASE_URL = "http://127.0.0.1:8000";
+
+        const questionForm = document.getElementById("questionForm");
+        const questionInput = document.getElementById("question");
+        const askButton = document.getElementById("askButton");
+
+        const answerText = document.getElementById("answerText");
+        const citationList = document.getElementById("citationList");
+
+        const resultSection = document.getElementById("resultSection");
+        const errorMessage = document.getElementById("errorMessage");
+
+        const connectionStatus = document.getElementById("connectionStatus");
+        const characterCount = document.getElementById("characterCount");
+
+
+        // Update the question character count.
+        questionInput.addEventListener("input", function () {
+            characterCount.textContent =
+                questionInput.value.length + " / 1000";
+        });
+
+
+        // Check whether the backend is running.
+        async function checkBackend() {
+            try {
+                const response = await fetch(API_BASE_URL + "/health");
+
+                if (!response.ok) {
+                    throw new Error("Backend unavailable");
+                }
+
+                const data = await response.json();
+
+                if (data.status === "ok") {
+                    connectionStatus.textContent =
+                        "Policy assistant available";
+
+                    connectionStatus.classList.remove("offline");
+                } else {
+                    throw new Error("Unexpected health response");
+                }
+
+            } catch (error) {
+                connectionStatus.textContent =
+                    "Policy assistant unavailable";
+
+                connectionStatus.classList.add("offline");
+            }
+        }
+
+
+        // Clean formatting from policy citation quotations.
+        function cleanCitationQuote(quote) {
+            return String(quote)
+                .replace(/\\\*/g, "")
+                .replace(/\*/g, "")
+                .replace(/^[\s"'`-]+/, "")
+                .replace(/[\s"'`]+$/, "")
+                .trim();
+        }
+
+
+        // Display citations returned by the API.
+        function displayCitations(citations) {
+            citationList.innerHTML = "";
+
+            if (!Array.isArray(citations) || citations.length === 0) {
+                const message = document.createElement("li");
+
+                message.className = "empty-citations";
+                message.textContent =
+                    "No supporting documents were provided.";
+
+                citationList.appendChild(message);
+                return;
+            }
+
+            citations.forEach(function (citation) {
+                const listItem = document.createElement("li");
+
+                const reference = document.createElement("span");
+                reference.className = "citation-reference";
+
+                reference.textContent =
+                    citation.doc_id +
+                    " | Section " +
+                    citation.section;
+
+                listItem.appendChild(reference);
+
+                if (citation.quote) {
+                    const quote = document.createElement("span");
+
+                    quote.className = "citation-quote";
+                    quote.textContent =
+                        cleanCitationQuote(citation.quote);
+
+                    listItem.appendChild(quote);
+                }
+
+                citationList.appendChild(listItem);
+            });
+        }
+
+
+        // Submit a question to the FastAPI backend.
+        questionForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const question = questionInput.value.trim();
+
+            errorMessage.style.display = "none";
+            resultSection.hidden = true;
+
+            if (!question) {
+                errorMessage.textContent =
+                    "Please enter a policy question.";
+
+                errorMessage.style.display = "block";
+                return;
+            }
+
+            askButton.disabled = true;
+            askButton.textContent = "Processing...";
+
+            try {
+                const response = await fetch(
+                    API_BASE_URL + "/ask",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            question: question
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Unable to process your question."
+                    );
+                }
+
+                answerText.textContent =
+                    data.answer || "No answer was returned.";
+
+                displayCitations(data.citations);
+
+                resultSection.hidden = false;
+
+            } catch (error) {
+                errorMessage.textContent =
+                    error.message ||
+                    "Unable to connect to the policy assistant.";
+
+                errorMessage.style.display = "block";
+
+            } finally {
+                askButton.disabled = false;
+                askButton.textContent = "Ask Question";
+            }
+        });
+
+
+        // Check the backend when the page loads.
+        checkBackend();
+    </script>
+
+</body>
+</html>
